@@ -1,5 +1,37 @@
-# Vue 3 + TypeScript + Vite
+# Lig 4
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Um jogo de Lig 4 feito com Vue 3 e TypeScript. A pessoa joga com vermelho contra a CPU, que joga com azul. O placar fica salvo no aparelho.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Rodar no computador
+
+Requisitos: Node.js 22.12 ou mais recente e npm.
+
+```sh
+npm install
+npm run dev
+```
+
+O comando de desenvolvimento mostra o endereço local no terminal. Para gerar e conferir a versão de produção:
+
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run preview
+```
+
+## Instalar no celular
+
+O PWA precisa ser servido por HTTPS para instalação fora de `localhost`. Depois de abrir o endereço no navegador:
+
+- **Android:** abra o menu do Chrome e escolha **Instalar app** ou **Adicionar à tela inicial**.
+- **iPhone:** abra o endereço no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
+
+Depois da primeira abertura com internet, o service worker guarda a aplicação para permitir jogar offline. O placar usa o armazenamento local do navegador e pode ser apagado se os dados do site forem limpos. No iPhone, a instalação é feita pelo Safari; não há um pacote nativo para a App Store.
+
+## Como jogar
+
+Toque na seta acima de uma coluna para soltar sua ficha. A ficha cai no espaço livre mais baixo. Você começa cada partida; vence quem alinhar quatro fichas na horizontal, vertical ou diagonal. O botão de revanche aparece ao final da partida e mantém o placar.
+
+A CPU procura uma vitória imediata, bloqueia uma vitória imediata da pessoa e, nas outras situações, prefere a coluna mais próxima do centro.

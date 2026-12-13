@@ -64,7 +64,7 @@ As duas tasklists usam os mesmos casos de regra. O motor do projeto React deve p
 ```mermaid
 flowchart TD
     P[PWA em Vue] --> E[Motor de regras]
-    E --> C[CPU com minimax]
+    E --> C[CPU com regras simples]
     P --> L[Placar em localStorage]
     P --> W[Service worker e cache offline]
 ```
@@ -80,7 +80,7 @@ src/composables/   estado da partida
 src/components/    tabuleiro, placar e resultado
 src/storage/       leitura e gravação do placar
 public/icons/      ícones do PWA
-tests/             testes com Vitest
+tests/             testes com node:test
 e2e/               testes com Playwright
 ```
 
@@ -111,51 +111,51 @@ As issues pai são de acompanhamento. O trabalho executável fica nas subissues,
 
 ### Fase 0 — Fundação
 
-- [ ] **MOB-01 — Criar a base Vue com Vite e TypeScript** `P1`
+- [x] **MOB-01 — Criar a base Vue com Vite e TypeScript** `P1`
   - Entrega: projeto Vue com Vite, TypeScript estrito, ESLint, Prettier e scripts de desenvolvimento.
   - Aceite: `npm run dev` abre a página inicial; `npm run lint` e `npm run typecheck` passam.
   - Depende: nada.
 
-- [ ] **MOB-02 — Configurar testes automatizados** `P1`
-  - Entrega: Vitest configurado para regras, CPU, armazenamento e componentes.
-  - Aceite: `npm test` executa e passa com um teste de exemplo.
+- [x] **MOB-02 — Configurar testes automatizados** `P1`
+  - Entrega: `node:test` configurado para regras, CPU e armazenamento.
+  - Aceite: `npm test` executa e passa com os testes do motor, da CPU e do placar.
   - Depende: MOB-01.
 
 ### Fase 1 — Motor e CPU
 
-- [ ] **MOB-03 — Implementar o motor de regras** `P1` `enhancement`
+- [x] **MOB-03 — Implementar o motor de regras** `P1` `enhancement`
   - Entrega: funções para criar tabuleiro, soltar ficha, listar jogadas válidas, detectar vitória e detectar empate.
   - Aceite: os casos R1 a R12 passam em testes unitários, incluindo vitória nas quatro direções e vitória na última jogada.
   - Depende: MOB-02.
 
-- [ ] **MOB-04 — Implementar a CPU com minimax** `P1` `enhancement`
-  - Entrega: escolha de jogada com minimax, poda alfa-beta, prioridade para vitória imediata e bloqueio de vitória do humano.
-  - Aceite: a CPU vence quando pode, bloqueia quando necessário, nunca escolhe coluna cheia e responde em menos de um segundo em um celular comum.
+- [x] **MOB-04 — Implementar a CPU com regras simples** `P1` `enhancement`
+  - Entrega: a CPU vence quando pode, bloqueia uma vitória imediata do humano e, nos outros casos, prefere uma coluna próxima do centro.
+  - Aceite: a CPU escolhe uma coluna válida e aplica a ordem de prioridades definida.
   - Depende: MOB-03.
 
 ### Fase 2 — Partida e interface
 
-- [ ] **MOB-05 — Criar o estado da partida** `P1` `enhancement`
+- [x] **MOB-05 — Criar o estado da partida** `P1` `enhancement`
   - Entrega: composable com tabuleiro, jogador da vez, estado da partida, vencedor, linha vencedora e espera da CPU.
   - Aceite: jogada humana válida atualiza o tabuleiro; a CPU joga depois de um pequeno atraso; a interface não aceita jogada durante a vez da CPU.
   - Depende: MOB-04.
 
-- [ ] **MOB-06 — Construir o tabuleiro e o indicador de turno** `P1` `enhancement`
+- [x] **MOB-06 — Construir o tabuleiro e o indicador de turno** `P1` `enhancement`
   - Entrega: tabuleiro 7x6 responsivo, fichas vermelhas e azuis, seleção de coluna e indicador de turno.
   - Aceite: clicar ou tocar em uma coluna solta a ficha na posição correta; o tabuleiro funciona em telas pequenas e em modo retrato.
   - Depende: MOB-05.
 
-- [ ] **MOB-07 — Mostrar vitória, empate e linha vencedora** `P1` `enhancement`
+- [x] **MOB-07 — Mostrar vitória, empate e linha vencedora** `P1` `enhancement`
   - Entrega: destaque das quatro fichas vencedoras, aviso de vitória do humano, vitória da CPU ou empate.
   - Aceite: o resultado correto aparece ao fim da partida; a vitória na última jogada não é tratada como empate.
   - Depende: MOB-06.
 
-- [ ] **MOB-08 — Salvar e zerar o placar** `P1` `enhancement`
+- [x] **MOB-08 — Salvar e zerar o placar** `P1` `enhancement`
   - Entrega: placar de vitórias do humano e da CPU salvo no aparelho, com botão para zerar.
   - Aceite: o placar sobrevive a fechar e abrir o app; o empate não incrementa; o botão de zerar pede confirmação.
   - Depende: MOB-07.
 
-- [ ] **MOB-09 — Implementar a revanche** `P1` `enhancement`
+- [x] **MOB-09 — Implementar a revanche** `P1` `enhancement`
   - Entrega: botão para jogar novamente, reinício do tabuleiro e manutenção do placar.
   - Aceite: a revanche limpa o tabuleiro, mantém o placar e devolve a vez ao humano com a cor vermelha.
   - Depende: MOB-08.

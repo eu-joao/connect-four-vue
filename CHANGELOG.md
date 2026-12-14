@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/eu-joao/connect-four-vue/compare/v0.1.0...v0.1.1) (2026-12-14)
+
+
+### Corrigido
+
+* corrige a cor das fichas jogadas ([d84a690](https://github.com/eu-joao/connect-four-vue/commit/d84a6902414af368507a77c180b9e7e08a1bb048))
+* corrige a cor das fichas jogadas ([2b10066](https://github.com/eu-joao/connect-four-vue/commit/2b10066d805f0f5cf5bb73552729740cfe3f8cc2))
+
 ## 0.1.0 (2026-12-14)
 
 

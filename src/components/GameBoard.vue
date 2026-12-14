@@ -32,15 +32,9 @@ function isWinningCell(row: number, column: number): boolean {
       </button>
     </div>
 
-    <div class="board" role="grid" aria-label="Tabuleiro, seis linhas por sete colunas">
-      <div v-for="(row, rowIndex) in board" :key="rowIndex" class="board-row" role="row">
-        <div
-          v-for="(cell, columnIndex) in row"
-          :key="columnIndex"
-          class="cell"
-          role="gridcell"
-          :aria-label="`Linha ${rowIndex + 1}, coluna ${columnIndex + 1}: ${cell === 'human' ? 'vermelha' : cell === 'cpu' ? 'azul' : 'vazia'}`"
-        >
+    <div class="board" aria-hidden="true">
+      <div v-for="(row, rowIndex) in board" :key="rowIndex" class="board-row">
+        <div v-for="(cell, columnIndex) in row" :key="columnIndex" class="cell">
           <span
             class="disc"
             :class="[

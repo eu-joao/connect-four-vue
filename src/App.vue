@@ -2,32 +2,22 @@
 import { computed } from 'vue'
 import GameBoard from './components/GameBoard.vue'
 import ScoreBoard from './components/ScoreBoard.vue'
-import { getValidColumns } from './domain/connectFour'
 import { useGame } from './composables/useGame'
 
-const {
-  board,
-  currentPlayer,
-  winner,
-  isDraw,
-  isCpuThinking,
-  isGameOver,
-  winningCells,
-  score,
-  playColumn,
-  restartGame,
-  resetScore,
-} = useGame()
+const { board, phase, winner, isDraw, winningCells, score, playColumn, restartGame, resetScore } =
+  useGame()
 
 const statusMessage = computed(() => {
   if (winner.value === 'human') return 'Você venceu! Boa partida.'
   if (winner.value === 'cpu') return 'A CPU venceu. Tente outra vez!'
   if (isDraw.value) return 'Empate! O tabuleiro ficou cheio.'
-  if (isCpuThinking.value) return 'A CPU está pensando…'
-  return currentPlayer.value === 'human' ? 'Sua vez — você joga com vermelho.' : 'Vez da CPU.'
+  if (phase.value === 'cpu-turn') return 'A CPU está pensando…'
+  return 'Sua vez — você joga com vermelho.'
 })
 
-const allColumnsFull = computed(() => getValidColumns(board.value).length === 0)
+const boardHeading = computed(() =>
+  phase.value === 'finished' ? 'PARTIDA ENCERRADA' : 'PARTIDA EM ANDAMENTO',
+)
 const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === null).length)
 </script>
 
@@ -49,17 +39,26 @@ const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === 
 
         <ScoreBoard :score="score" @reset="resetScore" />
 
-        <div class="turn-card" :class="{ 'turn-card-over': isGameOver }" aria-live="polite">
+        <div
+          class="turn-card"
+          :class="{ 'turn-card-over': phase === 'finished' }"
+          aria-live="polite"
+        >
           <span
-            v-if="!isGameOver"
+            v-if="phase !== 'finished'"
             class="turn-dot"
-            :class="isCpuThinking || currentPlayer === 'cpu' ? 'cpu-dot' : 'human-dot'"
+            :class="phase === 'cpu-turn' ? 'cpu-dot' : 'human-dot'"
             aria-hidden="true"
           ></span>
           <span class="turn-message">{{ statusMessage }}</span>
         </div>
 
-        <button v-if="isGameOver" class="play-again-button" type="button" @click="restartGame">
+        <button
+          v-if="phase === 'finished'"
+          class="play-again-button"
+          type="button"
+          @click="restartGame"
+        >
           Jogar novamente <span aria-hidden="true">↗</span>
         </button>
         <p v-else class="game-tip">Dica: tente controlar as colunas do meio.</p>
@@ -72,13 +71,13 @@ const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === 
 
       <div class="board-column">
         <div class="board-heading">
-          <span>PARTIDA EM ANDAMENTO</span>
+          <span>{{ boardHeading }}</span>
           <span class="move-count">{{ emptySpaces }} espaços vazios</span>
         </div>
         <GameBoard
           :board="board"
           :winning-cells="winningCells"
-          :disabled="isGameOver || isCpuThinking || currentPlayer !== 'human' || allColumnsFull"
+          :disabled="phase !== 'human-turn'"
           @play="playColumn"
         />
       </div>

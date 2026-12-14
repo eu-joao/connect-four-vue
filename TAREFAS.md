@@ -25,39 +25,39 @@ A restrição ao React Native não se aplica: o projeto usa Vue. A entrega em PW
 
 ## Decisões fechadas
 
-| Tema | Decisão |
-| --- | --- |
-| Interface | Vue 3 com Vite e TypeScript. |
-| Estado | Composables do Vue, sem servidor. |
-| Entrega | PWA instalável no Android e no iPhone. |
-| iOS | Safari com Adicionar à Tela de Início; sem IPA nativo. |
-| Android | PWA primeiro; APK com Capacitor só se sobrar tempo. |
-| Cores | Humano vermelho; CPU azul. |
-| Início | Humano começa todas as partidas. |
-| CPU | Minimax com poda alfa-beta, um nível desafiador. |
-| Placar | Salvo no aparelho com `localStorage` e botão para zerar. |
-| Revanche | Reinicia o tabuleiro e mantém o placar. |
-| Visual | Limpo e responsivo, em português. |
-| Testes | Regras, CPU, armazenamento, componentes e fluxo principal. |
+| Tema      | Decisão                                                    |
+| --------- | ---------------------------------------------------------- |
+| Interface | Vue 3 com Vite e TypeScript.                               |
+| Estado    | Composables do Vue, sem servidor.                          |
+| Entrega   | PWA instalável no Android e no iPhone.                     |
+| iOS       | Safari com Adicionar à Tela de Início; sem IPA nativo.     |
+| Android   | PWA primeiro; APK com Capacitor só se sobrar tempo.        |
+| Cores     | Humano vermelho; CPU azul.                                 |
+| Início    | Humano começa todas as partidas.                           |
+| CPU       | Minimax com poda alfa-beta, um nível desafiador.           |
+| Placar    | Salvo no aparelho com `localStorage` e botão para zerar.   |
+| Revanche  | Reinicia o tabuleiro e mantém o placar.                    |
+| Visual    | Limpo e responsivo, em português.                          |
+| Testes    | Regras, CPU, armazenamento, componentes e fluxo principal. |
 
 ## Contrato de regras
 
 As duas tasklists usam os mesmos casos de regra. O motor do projeto React deve passar pelos mesmos testes. A linha 0 é o topo do tabuleiro; a ficha ocupa a maior linha vazia da coluna escolhida.
 
-| Caso | Regra |
-| --- | --- |
-| R1 | O tabuleiro começa vazio, com 7 colunas e 6 linhas. |
-| R2 | Uma ficha solta na coluna vazia ocupa a linha de baixo. |
-| R3 | Outra ficha na mesma coluna ocupa a linha livre acima. |
-| R4 | Jogada em coluna cheia é recusada. |
-| R5 | Quatro fichas iguais na horizontal vencem. |
-| R6 | Quatro fichas iguais na vertical vencem. |
-| R7 | Quatro fichas iguais na diagonal sobem da esquerda para a direita. |
-| R8 | Quatro fichas iguais na diagonal sobem da direita para a esquerda. |
-| R9 | Três fichas alinhadas não vencem. |
-| R10 | Tabuleiro cheio sem vencedor termina em empate. |
-| R11 | Vitória na última jogada vale mais que empate. |
-| R12 | Jogadas alternam entre vermelho e azul, e só o jogador da vez pode jogar. |
+| Caso | Regra                                                                     |
+| ---- | ------------------------------------------------------------------------- |
+| R1   | O tabuleiro começa vazio, com 7 colunas e 6 linhas.                       |
+| R2   | Uma ficha solta na coluna vazia ocupa a linha de baixo.                   |
+| R3   | Outra ficha na mesma coluna ocupa a linha livre acima.                    |
+| R4   | Jogada em coluna cheia é recusada.                                        |
+| R5   | Quatro fichas iguais na horizontal vencem.                                |
+| R6   | Quatro fichas iguais na vertical vencem.                                  |
+| R7   | Quatro fichas iguais na diagonal sobem da esquerda para a direita.        |
+| R8   | Quatro fichas iguais na diagonal sobem da direita para a esquerda.        |
+| R9   | Três fichas alinhadas não vencem.                                         |
+| R10  | Tabuleiro cheio sem vencedor termina em empate.                           |
+| R11  | Vitória na última jogada vale mais que empate.                            |
+| R12  | Jogadas alternam entre vermelho e azul, e só o jogador da vez pode jogar. |
 
 ## Arquitetura
 
@@ -97,12 +97,12 @@ Não há calendário fixo. A ordem de execução segue as fases e as prioridades
 
 Cada fase vira uma issue pai. Cada tarefa vira uma subissue da fase. A fase só fecha quando as subissues `P1` estiverem concluídas; as `P2` e `P3` podem ficar para depois.
 
-| Issue pai | Subissues |
-| --- | --- |
-| Fase 0 — Fundação | MOB-01 e MOB-02 |
-| Fase 1 — Motor e CPU | MOB-03 e MOB-04 |
-| Fase 2 — Partida e interface | MOB-05 a MOB-09 |
-| Fase 3 — PWA e entrega | MOB-10 a MOB-12 |
+| Issue pai                      | Subissues       |
+| ------------------------------ | --------------- |
+| Fase 0 — Fundação              | MOB-01 e MOB-02 |
+| Fase 1 — Motor e CPU           | MOB-03 e MOB-04 |
+| Fase 2 — Partida e interface   | MOB-05 a MOB-09 |
+| Fase 3 — PWA e entrega         | MOB-10 a MOB-12 |
 | Fase 4 — Testes e documentação | MOB-13 a MOB-19 |
 
 As issues pai são de acompanhamento. O trabalho executável fica nas subissues, que recebem a prioridade e os labels de tipo aplicáveis.
@@ -116,46 +116,46 @@ As issues pai são de acompanhamento. O trabalho executável fica nas subissues,
   - Aceite: `npm run dev` abre a página inicial; `npm run lint` e `npm run typecheck` passam.
   - Depende: nada.
 
-- [ ] **MOB-02 — Configurar testes automatizados** `P1`
+- [x] **MOB-02 — Configurar testes automatizados** `P1`
   - Entrega: Vitest configurado para regras, CPU, armazenamento e componentes.
   - Aceite: `npm test` executa e passa com um teste de exemplo.
   - Depende: MOB-01.
 
 ### Fase 1 — Motor e CPU
 
-- [ ] **MOB-03 — Implementar o motor de regras** `P1` `enhancement`
+- [x] **MOB-03 — Implementar o motor de regras** `P1` `enhancement`
   - Entrega: funções para criar tabuleiro, soltar ficha, listar jogadas válidas, detectar vitória e detectar empate.
   - Aceite: os casos R1 a R12 passam em testes unitários, incluindo vitória nas quatro direções e vitória na última jogada.
   - Depende: MOB-02.
 
-- [ ] **MOB-04 — Implementar a CPU com minimax** `P1` `enhancement`
+- [x] **MOB-04 — Implementar a CPU com minimax** `P1` `enhancement`
   - Entrega: escolha de jogada com minimax, poda alfa-beta, prioridade para vitória imediata e bloqueio de vitória do humano.
   - Aceite: a CPU vence quando pode, bloqueia quando necessário, nunca escolhe coluna cheia e responde em menos de um segundo em um celular comum.
   - Depende: MOB-03.
 
 ### Fase 2 — Partida e interface
 
-- [ ] **MOB-05 — Criar o estado da partida** `P1` `enhancement`
+- [x] **MOB-05 — Criar o estado da partida** `P1` `enhancement`
   - Entrega: composable com tabuleiro, jogador da vez, estado da partida, vencedor, linha vencedora e espera da CPU.
   - Aceite: jogada humana válida atualiza o tabuleiro; a CPU joga depois de um pequeno atraso; a interface não aceita jogada durante a vez da CPU.
   - Depende: MOB-04.
 
-- [ ] **MOB-06 — Construir o tabuleiro e o indicador de turno** `P1` `enhancement`
+- [x] **MOB-06 — Construir o tabuleiro e o indicador de turno** `P1` `enhancement`
   - Entrega: tabuleiro 7x6 responsivo, fichas vermelhas e azuis, seleção de coluna e indicador de turno.
   - Aceite: clicar ou tocar em uma coluna solta a ficha na posição correta; o tabuleiro funciona em telas pequenas e em modo retrato.
   - Depende: MOB-05.
 
-- [ ] **MOB-07 — Mostrar vitória, empate e linha vencedora** `P1` `enhancement`
+- [x] **MOB-07 — Mostrar vitória, empate e linha vencedora** `P1` `enhancement`
   - Entrega: destaque das quatro fichas vencedoras, aviso de vitória do humano, vitória da CPU ou empate.
   - Aceite: o resultado correto aparece ao fim da partida; a vitória na última jogada não é tratada como empate.
   - Depende: MOB-06.
 
-- [ ] **MOB-08 — Salvar e zerar o placar** `P1` `enhancement`
+- [x] **MOB-08 — Salvar e zerar o placar** `P1` `enhancement`
   - Entrega: placar de vitórias do humano e da CPU salvo no aparelho, com botão para zerar.
   - Aceite: o placar sobrevive a fechar e abrir o app; o empate não incrementa; o botão de zerar pede confirmação.
   - Depende: MOB-07.
 
-- [ ] **MOB-09 — Implementar a revanche** `P1` `enhancement`
+- [x] **MOB-09 — Implementar a revanche** `P1` `enhancement`
   - Entrega: botão para jogar novamente, reinício do tabuleiro e manutenção do placar.
   - Aceite: a revanche limpa o tabuleiro, mantém o placar e devolve a vez ao humano com a cor vermelha.
   - Depende: MOB-08.
@@ -167,7 +167,7 @@ As issues pai são de acompanhamento. O trabalho executável fica nas subissues,
   - Aceite: o navegador reconhece o app como instalável; o manifest não tem erros; os ícones aparecem na tela de início.
   - Depende: MOB-09.
 
-- [ ] **MOB-11 — Publicar o PWA no GitHub Pages** `P1`
+- [x] **MOB-11 — Publicar o PWA no GitHub Pages** `P1`
   - Entrega: workflow de publicação e configuração do caminho base do Vite para o repositório.
   - Aceite: a URL publicada abre no Android e no iPhone; os arquivos e ícones carregam sem erro 404.
   - Depende: MOB-10.
@@ -189,12 +189,12 @@ As issues pai são de acompanhamento. O trabalho executável fica nas subissues,
   - Aceite: o teste roda em um comando e cobre o fluxo principal sem intervenção manual.
   - Depende: MOB-12.
 
-- [ ] **MOB-15 — Adicionar a verificação do projeto ao CI** `P1`
+- [x] **MOB-15 — Adicionar a verificação do projeto ao CI** `P1`
   - Entrega: job no GitHub Actions para instalar, verificar tipos, rodar lint, testes e build.
   - Aceite: o job passa em um pull request; o markdownlint existente continua funcionando; o deploy do PWA não quebra.
   - Depende: MOB-12.
 
-- [ ] **MOB-16 — Escrever o README e as instruções de instalação** `P1` `documentation`
+- [x] **MOB-16 — Escrever o README e as instruções de instalação** `P1` `documentation`
   - Entrega: instruções para rodar, testar, publicar, instalar no Android e adicionar à tela de início no iPhone.
   - Aceite: outra pessoa consegue instalar o PWA seguindo o README; as limitações do iOS estão explicadas.
   - Depende: MOB-15.
@@ -216,15 +216,15 @@ As issues pai são de acompanhamento. O trabalho executável fica nas subissues,
 
 ## Riscos
 
-| Risco | Mitigação |
-| --- | --- |
-| iOS não oferece instalação automática | Explicar o caminho Adicionar à Tela de Início no README e testar no iPhone do colega. |
-| Service worker cachear uma versão antiga | Usar atualização automática e testar uma nova publicação no aparelho. |
-| Caminho base do GitHub Pages quebrar os ícones | Testar a URL publicada, não só o servidor local. |
-| CPU lenta no celular | Limitar a profundidade, medir em aparelho real e reduzir para 4 se necessário. |
-| `localStorage` ser apagado pelo navegador | Aceitar como limitação e documentar que limpar os dados zera o placar. |
-| Empacotamento Android consumir o prazo | Deixar como `P3` e só começar depois de todas as tarefas `P1`. |
-| Prazo curto | Entregar todas as tarefas `P1` antes de começar qualquer `P2`. |
+| Risco                                          | Mitigação                                                                             |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------- |
+| iOS não oferece instalação automática          | Explicar o caminho Adicionar à Tela de Início no README e testar no iPhone do colega. |
+| Service worker cachear uma versão antiga       | Usar atualização automática e testar uma nova publicação no aparelho.                 |
+| Caminho base do GitHub Pages quebrar os ícones | Testar a URL publicada, não só o servidor local.                                      |
+| CPU lenta no celular                           | Limitar a profundidade, medir em aparelho real e reduzir para 4 se necessário.        |
+| `localStorage` ser apagado pelo navegador      | Aceitar como limitação e documentar que limpar os dados zera o placar.                |
+| Empacotamento Android consumir o prazo         | Deixar como `P3` e só começar depois de todas as tarefas `P1`.                        |
+| Prazo curto                                    | Entregar todas as tarefas `P1` antes de começar qualquer `P2`.                        |
 
 ## Definition of Done
 

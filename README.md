@@ -1,8 +1,8 @@
 # Lig 4
 
-Um jogo de Lig 4 feito com Vue 3, TypeScript, Tailwind CSS e shadcn-vue. A pessoa joga com vermelho contra a CPU, que joga com azul. O placar fica salvo no aparelho.
+Um jogo de Lig 4 feito com Vue 3, TypeScript, Tailwind CSS e shadcn-vue. A pessoa joga com vermelho contra a CPU, que joga com azul. O placar fica armazenado no navegador.
 
-Quem vai mexer no código encontra o mapa do projeto na [documentação em `docs/`](docs/), que também registra o uso de agentes de IA na construção do projeto.
+A [documentação em `docs/`](docs/) apresenta o mapa do projeto e registra também o uso de agentes de IA em sua construção.
 
 ## Rodar no computador
 

@@ -34,4 +34,4 @@ Depois da primeira abertura com internet, o service worker guarda a aplicação 
 
 Toque na seta acima de uma coluna para soltar sua ficha. A ficha cai no espaço livre mais baixo. Você começa cada partida; vence quem alinhar quatro fichas na horizontal, vertical ou diagonal. O botão de revanche aparece ao final da partida e mantém o placar.
 
-A CPU procura uma vitória imediata, bloqueia uma vitória imediata da pessoa e, nas outras situações, prefere a coluna mais próxima do centro.
+A CPU usa minimax com poda alfa-beta, com profundidade 6. Ela enxerga vitórias e bloqueios imediatos e jogadas que preparam ameaças para os próximos turnos.

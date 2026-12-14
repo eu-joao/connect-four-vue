@@ -48,6 +48,31 @@ describe('GameBoard', () => {
 
     expect(wrapper.findAll('.outline-amber-300')).toHaveLength(4)
   })
+
+  it('aplica a cor da casa vazia só nas fichas não jogadas', () => {
+    const board = createBoard()
+    board[5][0] = 'human'
+    board[5][1] = 'cpu'
+
+    const wrapper = mount(GameBoard, {
+      props: { board, winningCells: [], disabled: true },
+    })
+
+    const discs = wrapper.findAll('span').filter((disc) => disc.classes().includes('size-[83%]'))
+    expect(discs).toHaveLength(42)
+
+    const emptyDisc = discs[0]
+    const humanDisc = discs[35]
+    const cpuDisc = discs[36]
+
+    expect(humanDisc?.classes()).toContain('bg-[#ef5b55]')
+    expect(humanDisc?.classes()).not.toContain('bg-slate-100')
+    expect(cpuDisc?.classes()).toContain('bg-[#4f79df]')
+    expect(cpuDisc?.classes()).not.toContain('bg-slate-100')
+    expect(emptyDisc?.classes()).toContain('bg-slate-100')
+    expect(emptyDisc?.classes()).not.toContain('bg-[#ef5b55]')
+    expect(emptyDisc?.classes()).not.toContain('bg-[#4f79df]')
+  })
 })
 
 describe('ScoreBoard', () => {

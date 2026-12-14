@@ -4,18 +4,8 @@ import GameBoard from './components/GameBoard.vue'
 import ScoreBoard from './components/ScoreBoard.vue'
 import { useGame } from './composables/useGame'
 
-const {
-  board,
-  phase,
-  winner,
-  isDraw,
-  isGameOver,
-  winningCells,
-  score,
-  playColumn,
-  restartGame,
-  resetScore,
-} = useGame()
+const { board, phase, winner, isDraw, winningCells, score, playColumn, restartGame, resetScore } =
+  useGame()
 
 const statusMessage = computed(() => {
   if (winner.value === 'human') return 'Você venceu! Boa partida.'
@@ -49,9 +39,13 @@ const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === 
 
         <ScoreBoard :score="score" @reset="resetScore" />
 
-        <div class="turn-card" :class="{ 'turn-card-over': isGameOver }" aria-live="polite">
+        <div
+          class="turn-card"
+          :class="{ 'turn-card-over': phase === 'finished' }"
+          aria-live="polite"
+        >
           <span
-            v-if="!isGameOver"
+            v-if="phase !== 'finished'"
             class="turn-dot"
             :class="phase === 'cpu-turn' ? 'cpu-dot' : 'human-dot'"
             aria-hidden="true"
@@ -59,7 +53,12 @@ const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === 
           <span class="turn-message">{{ statusMessage }}</span>
         </div>
 
-        <button v-if="isGameOver" class="play-again-button" type="button" @click="restartGame">
+        <button
+          v-if="phase === 'finished'"
+          class="play-again-button"
+          type="button"
+          @click="restartGame"
+        >
           Jogar novamente <span aria-hidden="true">↗</span>
         </button>
         <p v-else class="game-tip">Dica: tente controlar as colunas do meio.</p>

@@ -17,13 +17,12 @@ export function useGame() {
   })
   const winner = computed<Player | null>(() => state.value.result?.winner ?? null)
   const isDraw = computed(() => state.value.result !== null && winner.value === null)
-  const isGameOver = computed(() => phase.value === 'finished')
   const winningCells = computed(() => state.value.result?.winningCells ?? [])
 
   function commit(nextState: GameState): void {
     const winningPlayer = nextState.result?.winner
     state.value = nextState
-    if (winningPlayer !== undefined && winningPlayer !== null) {
+    if (winningPlayer) {
       score.value = { ...score.value, [winningPlayer]: score.value[winningPlayer] + 1 }
       saveScore(score.value)
     }
@@ -68,7 +67,6 @@ export function useGame() {
     phase,
     winner,
     isDraw,
-    isGameOver,
     winningCells,
     score,
     playColumn,

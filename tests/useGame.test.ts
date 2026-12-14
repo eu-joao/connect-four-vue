@@ -37,7 +37,6 @@ describe('useGame', () => {
 
   afterEach(() => {
     vi.useRealTimers()
-    vi.unstubAllGlobals()
   })
 
   it('aceita a jogada da pessoa e bloqueia novas jogadas durante a vez da CPU', () => {

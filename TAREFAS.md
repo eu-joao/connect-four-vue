@@ -143,6 +143,7 @@ As issues pai são de acompanhamento. O trabalho executável fica nas subissues,
 - [x] **MOB-06 — Construir o tabuleiro e o indicador de turno** `P1` `enhancement`
   - Entrega: tabuleiro 7x6 responsivo, fichas vermelhas e azuis, seleção de coluna e indicador de turno.
   - Aceite: clicar ou tocar em uma coluna solta a ficha na posição correta; o tabuleiro funciona em telas pequenas e em modo retrato.
+  - Estado atual: o PR #47 corrigiu a cor das fichas jogadas e o PR #51 corrigiu o corte lateral do tabuleiro em telas de 320px e 360px.
   - Depende: MOB-05.
 
 - [x] **MOB-07 — Mostrar vitória, empate e linha vencedora** `P1` `enhancement`
@@ -165,6 +166,7 @@ As issues pai são de acompanhamento. O trabalho executável fica nas subissues,
 - [ ] **MOB-10 — Configurar o PWA** `P1` `enhancement`
   - Entrega: manifest, ícones de 192 e 512 px, ícone para iPhone, cor de tema, modo standalone e service worker.
   - Aceite: o navegador reconhece o app como instalável; o manifest não tem erros; os ícones aparecem na tela de início.
+  - Estado atual: manifest, ícones e service worker foram entregues nos PRs #40 e #44 e estão publicados. Falta validar a instalação no navegador e no aparelho, o que está no MOB-12.
   - Depende: MOB-09.
 
 - [x] **MOB-11 — Publicar o PWA no GitHub Pages** `P1`
@@ -182,6 +184,7 @@ As issues pai são de acompanhamento. O trabalho executável fica nas subissues,
 - [ ] **MOB-13 — Escrever testes dos componentes principais** `P2`
   - Entrega: testes do tabuleiro, do placar e do aviso de resultado com Vue Test Utils.
   - Aceite: os testes cobrem jogada válida, coluna cheia, vez da CPU, vitória, empate e revanche.
+  - Estado atual: o PR #42 adicionou testes de `GameBoard`, `ScoreBoard`, `App` e do composable `useGame`, cobrindo jogada válida, coluna cheia, vez da CPU, vitória, placar e revanche. Falta o teste de empate em nível de componente e a decisão da equipe sobre esse caso.
   - Depende: MOB-09.
 
 - [ ] **MOB-14 — Criar o teste de ponta a ponta** `P2`
@@ -202,6 +205,7 @@ As issues pai são de acompanhamento. O trabalho executável fica nas subissues,
 - [ ] **MOB-17 — Revisar acessibilidade e polimento visual** `P2` `accessibility`
   - Entrega: navegação por teclado, rótulos acessíveis, contraste adequado, foco visível e animação de queda.
   - Aceite: o jogo pode ser usado sem mouse; leitores de tela anunciam turno e resultado; não há erros no console.
+  - Estado atual: o PR #43 corrigiu o contraste do texto secundário e aumentou os botões de coluna para 44px. O PR #51 corrigiu o layout em telas pequenas. Falta a revisão completa com teclado e leitor de tela.
   - Depende: MOB-09.
 
 - [ ] **MOB-18 — Empacotar o Android com Capacitor** `P3` `enhancement`
@@ -259,3 +263,9 @@ Crie uma issue pai para cada fase:
 Depois, crie cada tarefa como subissue da fase correspondente. O título leva o identificador, por exemplo `MOB-03 — Implementar o motor de regras`. Use `gh issue create --parent <número da fase>` ou o botão de subissue do GitHub.
 
 Preencha o corpo com as seções do template: Descrição, Escopo, Critérios de aceite, Validação e Anexos. Crie primeiro as issues pai e as subissues `P1`. As subissues `P2` e `P3` ficam para depois da entrega.
+
+## Atualizações
+
+- Em 14/12/2026, os PRs #41 a #44 foram mergeados. Eles entregam MOB-02 a MOB-09, MOB-11, MOB-15 e MOB-16. As issues correspondentes foram fechadas com menção ao PR de cada entrega.
+- Em 14/12/2026, o PR #47 corrigiu a cor das fichas jogadas e o PR #51 corrigiu o layout em telas pequenas. O PR #50 documentou o projeto em `docs/` e fechou a issue #49.
+- Continuam abertas MOB-10, MOB-12 e MOB-19, que dependem de validação em aparelho real. Também continuam abertas MOB-13, pelo teste de empate em nível de componente; MOB-14, porque o teste de ponta a ponta ainda não foi criado; MOB-17, pela revisão com teclado e leitor de tela; e MOB-18, porque o Capacitor ainda não foi iniciado.

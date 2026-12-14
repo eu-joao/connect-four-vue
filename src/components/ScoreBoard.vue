@@ -14,7 +14,7 @@ function confirmReset(): void {
 </script>
 
 <template>
-  <Card class="my-6 max-w-md" aria-label="Placar">
+  <Card class="my-6 max-w-md" role="group" aria-label="Placar">
     <CardContent class="flex items-center gap-3">
       <div class="flex flex-1 items-center gap-2">
         <span class="size-2.5 rounded-full bg-[#ef5b55]" aria-hidden="true"></span>

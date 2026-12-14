@@ -22,6 +22,7 @@ function isWinningCell(row: number, column: number): boolean {
   <section aria-label="Tabuleiro do Lig 4">
     <div
       class="grid grid-cols-7 gap-1.5 px-2 pb-2.5 sm:gap-2 sm:px-3"
+      role="group"
       aria-label="Escolha uma coluna"
     >
       <Button

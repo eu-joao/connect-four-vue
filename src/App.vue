@@ -7,17 +7,8 @@ import Badge from './components/ui/Badge.vue'
 import Button from './components/ui/Button.vue'
 import { useGame } from './composables/useGame'
 
-const {
-  board,
-  phase,
-  winner,
-  isDraw,
-  winningCells,
-  score,
-  playColumn,
-  restartGame,
-  resetScore,
-} = useGame()
+const { board, phase, winner, isDraw, winningCells, score, playColumn, restartGame, resetScore } =
+  useGame()
 
 const statusMessage = computed(() => {
   if (winner.value === 'human') return 'Você venceu! Boa partida.'
@@ -46,10 +37,10 @@ const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === 
             class="grid size-7 grid-cols-2 gap-[3px] rounded-lg bg-primary p-[5px]"
             aria-hidden="true"
           >
-            <i class="rounded-full bg-[#ef5b55]"></i>
-            <i class="rounded-full bg-amber-300"></i>
-            <i class="rounded-full bg-amber-300"></i>
-            <i class="rounded-full bg-[#ef5b55]"></i>
+            <span class="rounded-full bg-[#ef5b55]"></span>
+            <span class="rounded-full bg-amber-300"></span>
+            <span class="rounded-full bg-amber-300"></span>
+            <span class="rounded-full bg-[#ef5b55]"></span>
           </span>
           <span>lig<span class="text-[#ef5b55]">4</span></span>
         </a>
@@ -101,7 +92,7 @@ const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === 
             Dica: tente controlar as colunas do meio.
           </p>
 
-          <div class="mt-8 flex flex-wrap gap-2" aria-label="Cores dos jogadores">
+          <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Cores dos jogadores">
             <Badge variant="outline" class="h-7 px-2.5 text-[11px]">
               <span class="size-2 rounded-full bg-[#ef5b55]" aria-hidden="true"></span>
               Você · vermelho
@@ -119,7 +110,7 @@ const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === 
           >
             <span>{{ boardHeading }}</span>
             <span class="text-[11px] font-medium tracking-normal"
-              >{{ emptySpaces }} espaços vazios</span
+              >{{ emptySpaces }} {{ emptySpaces === 1 ? 'espaço vazio' : 'espaços vazios' }}</span
             >
           </div>
           <GameBoard

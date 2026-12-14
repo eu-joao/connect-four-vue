@@ -54,14 +54,13 @@ function isWinningCell(row: number, column: number): boolean {
           class="grid aspect-square place-items-center overflow-hidden rounded-full bg-[#1e2b47] shadow-inner"
         >
           <span
-            class="size-[83%] rounded-full bg-slate-100 shadow"
+            class="size-[83%] rounded-full"
             :class="[
               cell === 'human'
                 ? 'animate-drop-in bg-[#ef5b55] shadow-[inset_0_3px_5px_rgb(255_255_255/20%),0_2px_4px_rgb(5_10_20/18%)]'
-                : '',
-              cell === 'cpu'
-                ? 'animate-drop-in bg-[#4f79df] shadow-[inset_0_3px_5px_rgb(255_255_255/20%),0_2px_4px_rgb(5_10_20/18%)]'
-                : '',
+                : cell === 'cpu'
+                  ? 'animate-drop-in bg-[#4f79df] shadow-[inset_0_3px_5px_rgb(255_255_255/20%),0_2px_4px_rgb(5_10_20/18%)]'
+                  : 'bg-slate-100 shadow',
               isWinningCell(rowIndex, columnIndex)
                 ? 'outline-3 outline-amber-300 outline-offset-2'
                 : '',

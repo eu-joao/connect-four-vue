@@ -2,15 +2,13 @@
 import { computed } from 'vue'
 import GameBoard from './components/GameBoard.vue'
 import ScoreBoard from './components/ScoreBoard.vue'
-import { getValidColumns } from './domain/connectFour'
 import { useGame } from './composables/useGame'
 
 const {
   board,
-  currentPlayer,
+  phase,
   winner,
   isDraw,
-  isCpuThinking,
   isGameOver,
   winningCells,
   score,
@@ -23,11 +21,13 @@ const statusMessage = computed(() => {
   if (winner.value === 'human') return 'Você venceu! Boa partida.'
   if (winner.value === 'cpu') return 'A CPU venceu. Tente outra vez!'
   if (isDraw.value) return 'Empate! O tabuleiro ficou cheio.'
-  if (isCpuThinking.value) return 'A CPU está pensando…'
-  return currentPlayer.value === 'human' ? 'Sua vez — você joga com vermelho.' : 'Vez da CPU.'
+  if (phase.value === 'cpu-turn') return 'A CPU está pensando…'
+  return 'Sua vez — você joga com vermelho.'
 })
 
-const allColumnsFull = computed(() => getValidColumns(board.value).length === 0)
+const boardHeading = computed(() =>
+  phase.value === 'finished' ? 'PARTIDA ENCERRADA' : 'PARTIDA EM ANDAMENTO',
+)
 const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === null).length)
 </script>
 
@@ -53,7 +53,7 @@ const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === 
           <span
             v-if="!isGameOver"
             class="turn-dot"
-            :class="isCpuThinking || currentPlayer === 'cpu' ? 'cpu-dot' : 'human-dot'"
+            :class="phase === 'cpu-turn' ? 'cpu-dot' : 'human-dot'"
             aria-hidden="true"
           ></span>
           <span class="turn-message">{{ statusMessage }}</span>
@@ -72,13 +72,13 @@ const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === 
 
       <div class="board-column">
         <div class="board-heading">
-          <span>PARTIDA EM ANDAMENTO</span>
+          <span>{{ boardHeading }}</span>
           <span class="move-count">{{ emptySpaces }} espaços vazios</span>
         </div>
         <GameBoard
           :board="board"
           :winning-cells="winningCells"
-          :disabled="isGameOver || isCpuThinking || currentPlayer !== 'human' || allColumnsFull"
+          :disabled="phase !== 'human-turn'"
           @play="playColumn"
         />
       </div>

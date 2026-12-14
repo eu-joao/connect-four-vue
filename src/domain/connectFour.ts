@@ -6,8 +6,14 @@ export type Cell = Player | null
 export type Board = Cell[][]
 export type Position = { row: number; column: number }
 export type GameResult = { winner: Player | null; winningCells: Position[] }
+export type GameState = {
+  board: Board
+  turn: Player
+  result: GameResult | null
+}
+export type MoveOutcome = { state: GameState; moved: boolean }
 
-const DIRECTIONS = [
+export const DIRECTIONS = [
   [0, 1],
   [1, 0],
   [1, 1],
@@ -72,4 +78,29 @@ export function getGameResult(board: Board): GameResult | null {
   }
 
   return null
+}
+
+export function otherPlayer(player: Player): Player {
+  return player === 'human' ? 'cpu' : 'human'
+}
+
+export function createGameState(): GameState {
+  return { board: createBoard(), turn: 'human', result: null }
+}
+
+export function applyMove(state: GameState, column: number, player: Player): MoveOutcome {
+  if (state.result !== null || state.turn !== player) return { state, moved: false }
+
+  const nextBoard = dropPiece(state.board, column, player)
+  if (nextBoard === null) return { state, moved: false }
+
+  const result = getGameResult(nextBoard)
+  return {
+    state: {
+      board: nextBoard,
+      turn: otherPlayer(player),
+      result,
+    },
+    moved: true,
+  }
 }

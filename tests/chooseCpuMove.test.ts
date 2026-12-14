@@ -1,12 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { chooseCpuMove } from '../src/ai/chooseCpuMove'
-import { COLUMNS, ROWS, createBoard, type Board, type Player } from '../src/domain/connectFour'
-
-function boardWith(cells: ReadonlyArray<readonly [number, number, Player]>): Board {
-  const board = createBoard()
-  for (const [row, column, player] of cells) board[row][column] = player
-  return board
-}
+import { COLUMNS, ROWS, createBoard } from '../src/domain/connectFour'
+import { boardWith } from './boardWith'
 
 describe('CPU com minimax e poda alfa-beta', () => {
   it('escolhe a coluna vencedora quando pode vencer agora', () => {

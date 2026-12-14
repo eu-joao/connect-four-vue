@@ -12,22 +12,7 @@ import {
   type Board,
   type Player,
 } from '../src/domain/connectFour'
-
-function boardWith(cells: ReadonlyArray<readonly [number, number, Player]>): Board {
-  const board = createBoard()
-  for (const [row, column, player] of cells) board[row][column] = player
-  return board
-}
-
-function cellsOf(board: Board, player: Player): string[] {
-  const cells: string[] = []
-  board.forEach((row, rowIndex) => {
-    row.forEach((cell, column) => {
-      if (cell === player) cells.push(`${rowIndex},${column}`)
-    })
-  })
-  return cells
-}
+import { boardWith } from './boardWith'
 
 describe('motor de regras', () => {
   it('R1: cria um tabuleiro vazio de 6 linhas por 7 colunas', () => {
@@ -109,7 +94,6 @@ describe('motor de regras', () => {
       const result = getGameResult(board)
       expect(result?.winner).toBe(winner)
       expect(result?.winningCells.map((cell) => `${cell.row},${cell.column}`)).toEqual(cells)
-      expect(cellsOf(board, winner)).toContain(cells[0])
     }
   })
 

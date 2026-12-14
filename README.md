@@ -2,6 +2,8 @@
 
 Um jogo de Lig 4 feito com Vue 3, TypeScript, Tailwind CSS e shadcn-vue. A pessoa joga com vermelho contra a CPU, que joga com azul. O placar fica salvo no aparelho.
 
+Quem vai mexer no código encontra o mapa do projeto na [documentação em `docs/`](docs/), que também registra o uso de agentes de IA na construção do projeto.
+
 ## Rodar no computador
 
 Requisitos: Node.js 22.12 ou mais recente e npm.

@@ -17,6 +17,12 @@ describe('App', () => {
     vi.useRealTimers()
   })
 
+  it('limita a coluna do jogo à largura da tela', () => {
+    const wrapper = mount(App)
+
+    expect(wrapper.find('#inicio').classes()).toContain('grid-cols-1')
+  })
+
   it('anuncia a vitória, muda o título do tabuleiro e reinicia na revanche', async () => {
     const wrapper = mount(App)
     const dropButtons = wrapper.findAll('.drop-button')

@@ -49,10 +49,10 @@ const emptySpaces = computed(() => board.value.flat().filter((cell) => cell === 
 
       <section
         id="inicio"
-        class="grid flex-1 items-center gap-10 py-10 sm:py-12 lg:grid-cols-[minmax(250px,0.8fr)_minmax(420px,1.2fr)] lg:gap-20"
+        class="grid flex-1 grid-cols-1 items-center gap-10 py-10 sm:py-12 lg:grid-cols-[minmax(250px,0.8fr)_minmax(420px,1.2fr)] lg:gap-20"
         aria-labelledby="game-title"
       >
-        <div class="max-w-md lg:max-w-none">
+        <div class="min-w-0 max-w-md lg:max-w-none">
           <p class="text-[11px] font-bold tracking-[0.14em] text-muted-foreground">
             CLÁSSICO DE ESTRATÉGIA
           </p>

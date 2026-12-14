@@ -35,6 +35,18 @@ describe('GameBoard', () => {
     expect(wrapper.emitted('play')).toBeUndefined()
   })
 
+  it('alinha os botões de jogada com as colunas do tabuleiro', () => {
+    const wrapper = mount(GameBoard, {
+      props: { board: createBoard(), winningCells: [], disabled: false },
+    })
+
+    const dropControls = wrapper.find('[aria-label="Escolha uma coluna"]')
+
+    expect(dropControls.classes()).toEqual(
+      expect.arrayContaining(['px-3', 'sm:px-4', 'gap-1.5', 'sm:gap-[9px]']),
+    )
+  })
+
   it('destaca as quatro fichas da linha vencedora', () => {
     const board = createBoard()
     const winningCells = [0, 1, 2, 3].map((column) => {
@@ -76,6 +88,12 @@ describe('GameBoard', () => {
 })
 
 describe('ScoreBoard', () => {
+  it('quebra a linha quando falta espaço na tela', () => {
+    const wrapper = mount(ScoreBoard, { props: { score: { human: 0, cpu: 0 } } })
+
+    expect(wrapper.find('[data-slot="card-content"]').classes()).toContain('flex-wrap')
+  })
+
   it('mostra o placar dos dois jogadores', () => {
     const wrapper = mount(ScoreBoard, { props: { score: { human: 3, cpu: 2 } } })
 

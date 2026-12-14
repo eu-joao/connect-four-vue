@@ -1,21 +1,21 @@
 import {
+  COLUMNS,
+  DIRECTIONS,
+  ROWS,
   dropPiece,
   getGameResult,
   getValidColumns,
+  otherPlayer,
   type Board,
   type Player,
 } from '../domain/connectFour'
 
-const CENTER_FIRST = [3, 2, 4, 1, 5, 0, 6]
+const CENTER_COLUMN = Math.floor(COLUMNS / 2)
+const CENTER_FIRST = Array.from({ length: COLUMNS }, (_, column) => column).sort(
+  (left, right) => Math.abs(left - CENTER_COLUMN) - Math.abs(right - CENTER_COLUMN) || left - right,
+)
 const MAX_DEPTH = 6
 const WIN_SCORE = 100_000
-
-const DIRECTIONS = [
-  [0, 1],
-  [1, 0],
-  [1, 1],
-  [1, -1],
-] as const
 
 function orderedColumns(board: Board): number[] {
   const valid = getValidColumns(board)
@@ -36,18 +36,18 @@ function evaluateWindow(cpuCount: number, humanCount: number): number {
 function evaluateBoard(board: Board): number {
   let score = 0
 
-  for (let row = 0; row < board.length; row += 1) {
-    if (board[row][3] === 'cpu') score += 6
-    if (board[row][3] === 'human') score -= 5
+  for (let row = 0; row < ROWS; row += 1) {
+    if (board[row][CENTER_COLUMN] === 'cpu') score += 6
+    if (board[row][CENTER_COLUMN] === 'human') score -= 5
   }
 
-  for (let row = 0; row < board.length; row += 1) {
-    for (let column = 0; column < board[row].length; column += 1) {
+  for (let row = 0; row < ROWS; row += 1) {
+    for (let column = 0; column < COLUMNS; column += 1) {
       for (const [rowStep, columnStep] of DIRECTIONS) {
         const endRow = row + rowStep * 3
         const endColumn = column + columnStep * 3
-        if (endRow < 0 || endRow >= board.length) continue
-        if (endColumn < 0 || endColumn >= board[row].length) continue
+        if (endRow < 0 || endRow >= ROWS) continue
+        if (endColumn < 0 || endColumn >= COLUMNS) continue
 
         let cpuCount = 0
         let humanCount = 0
@@ -79,27 +79,20 @@ function minimax(
   }
   if (depthRemaining === 0) return evaluateBoard(board)
 
-  const columns = orderedColumns(board)
-  if (player === 'cpu') {
-    let best = -Infinity
-    for (const column of columns) {
-      const nextBoard = dropPiece(board, column, player)
-      if (nextBoard === null) continue
-      best = Math.max(best, minimax(nextBoard, depthRemaining - 1, alpha, beta, 'human'))
-      alpha = Math.max(alpha, best)
-      if (alpha >= beta) break
-    }
-    return best
-  }
+  const maximizing = player === 'cpu'
+  let best = maximizing ? -Infinity : Infinity
 
-  let best = Infinity
-  for (const column of columns) {
+  for (const column of orderedColumns(board)) {
     const nextBoard = dropPiece(board, column, player)
     if (nextBoard === null) continue
-    best = Math.min(best, minimax(nextBoard, depthRemaining - 1, alpha, beta, 'cpu'))
-    beta = Math.min(beta, best)
+
+    const score = minimax(nextBoard, depthRemaining - 1, alpha, beta, otherPlayer(player))
+    best = maximizing ? Math.max(best, score) : Math.min(best, score)
+    alpha = maximizing ? Math.max(alpha, best) : alpha
+    beta = maximizing ? beta : Math.min(beta, best)
     if (alpha >= beta) break
   }
+
   return best
 }
 

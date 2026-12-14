@@ -13,7 +13,7 @@ export type GameState = {
 }
 export type MoveOutcome = { state: GameState; moved: boolean }
 
-const DIRECTIONS = [
+export const DIRECTIONS = [
   [0, 1],
   [1, 0],
   [1, 1],
@@ -98,7 +98,7 @@ export function applyMove(state: GameState, column: number, player: Player): Mov
   return {
     state: {
       board: nextBoard,
-      turn: result?.winner === player ? player : otherPlayer(player),
+      turn: otherPlayer(player),
       result,
     },
     moved: true,

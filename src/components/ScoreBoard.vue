@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import Badge from './ui/Badge.vue'
+import Button from './ui/Button.vue'
+import Card from './ui/Card.vue'
+import CardContent from './ui/CardContent.vue'
 import type { Score } from '../storage/score'
 
 defineProps<{ score: Score }>()
@@ -10,18 +14,31 @@ function confirmReset(): void {
 </script>
 
 <template>
-  <section class="score-card" aria-label="Placar">
-    <div class="score-entry">
-      <span class="score-dot human-dot" aria-hidden="true"></span>
-      <span class="score-name">Você</span>
-      <strong>{{ score.human }}</strong>
-    </div>
-    <span class="score-divider" aria-hidden="true">—</span>
-    <div class="score-entry">
-      <span class="score-dot cpu-dot" aria-hidden="true"></span>
-      <span class="score-name">CPU</span>
-      <strong>{{ score.cpu }}</strong>
-    </div>
-    <button class="reset-score" type="button" @click="confirmReset">Zerar placar</button>
-  </section>
+  <Card class="my-6 max-w-md" aria-label="Placar">
+    <CardContent class="flex items-center gap-3">
+      <div class="flex flex-1 items-center gap-2">
+        <span class="size-2.5 rounded-full bg-[#ef5b55]" aria-hidden="true"></span>
+        <span class="text-xs text-muted-foreground">Você</span>
+        <Badge variant="secondary" class="ml-auto h-7 px-2.5 text-base font-bold">
+          {{ score.human }}
+        </Badge>
+      </div>
+      <span class="text-muted-foreground" aria-hidden="true">—</span>
+      <div class="flex flex-1 items-center gap-2">
+        <span class="size-2.5 rounded-full bg-[#4f79df]" aria-hidden="true"></span>
+        <span class="text-xs text-muted-foreground">CPU</span>
+        <Badge variant="secondary" class="ml-auto h-7 px-2.5 text-base font-bold">
+          {{ score.cpu }}
+        </Badge>
+      </div>
+      <Button
+        type="button"
+        variant="ghost"
+        class="reset-score h-11 shrink-0 px-3 text-xs text-muted-foreground"
+        @click="confirmReset"
+      >
+        Zerar placar
+      </Button>
+    </CardContent>
+  </Card>
 </template>

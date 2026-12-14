@@ -46,7 +46,7 @@ describe('GameBoard', () => {
       props: { board, winningCells, disabled: true },
     })
 
-    expect(wrapper.findAll('.disc-winning')).toHaveLength(4)
+    expect(wrapper.findAll('.outline-amber-300')).toHaveLength(4)
   })
 })
 

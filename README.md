@@ -23,7 +23,7 @@ npm run preview
 
 ## Instalar no celular
 
-O PWA precisa ser servido por HTTPS para instalação fora de `localhost`. Depois de abrir o endereço no navegador:
+O jogo publicado está em <https://eu-joao.github.io/connect-four-vue>. Abra esse endereço no navegador do celular. Fora do endereço publicado, o PWA só é instalável em HTTPS ou em `localhost`:
 
 - **Android:** abra o menu do Chrome e escolha **Instalar app** ou **Adicionar à tela inicial**.
 - **iPhone:** abra o endereço no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.

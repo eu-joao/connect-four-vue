@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.1.2](https://github.com/eu-joao/connect-four-vue/compare/v0.1.1...v0.1.2) (2026-12-14)
+
+
+### Corrigido
+
+* corrige o deslocamento lateral em telas pequenas ([8629dcb](https://github.com/eu-joao/connect-four-vue/commit/8629dcb0b367ce83b2893d601a5940bedef67077))
+* corrige o deslocamento lateral em telas pequenas ([aebd841](https://github.com/eu-joao/connect-four-vue/commit/aebd84131544caa79513456fd9b0a84232d7999f))
+
+
+### Documentação
+
+* adiciona diagramas e formaliza a linguagem ([025493a](https://github.com/eu-joao/connect-four-vue/commit/025493ad9221141e184a80a217d56030fb59c17e))
+* atualiza tarefas após entregas das issues MOB ([9c8c8f7](https://github.com/eu-joao/connect-four-vue/commit/9c8c8f76ee5f068843d14ac5e7664133b79e8949))
+* atualiza tarefas após entregas das issues MOB ([14a4cd5](https://github.com/eu-joao/connect-four-vue/commit/14a4cd5b2ca8e980c1f4ff9e881a8637d7ebf85a))
+* documenta o projeto em docs/ ([2c41824](https://github.com/eu-joao/connect-four-vue/commit/2c41824909928337c25d03ba697b66aba8c1502d))
+* documenta o projeto em docs/ ([86faa7c](https://github.com/eu-joao/connect-four-vue/commit/86faa7c6b98a10ab8de90998891bdc9050dc61ab))
+
 ## [0.1.1](https://github.com/eu-joao/connect-four-vue/compare/v0.1.0...v0.1.1) (2026-12-14)
 
 
